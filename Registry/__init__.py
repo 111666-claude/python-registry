@@ -21,5 +21,29 @@ __all__ = [
     'Registry',
     'RegistryParse',
     'RegistryLog',
-    'SettingsParse'
+    'SettingsParse',
+    'StreamingRegistryLog',
+    'RegistryLogStream',
+    'stream_recover_hive',
+    'streaming_recover_hive',
+    'CancellationToken',
+    'RecoveryCancelled',
+    'RegistryLogCancelled',
+    'StreamingRecoveryResult',
 ]
+
+# Streaming transaction-log recovery entry points.  Importing the names
+# below does not rebind the ``RegistryLog`` submodule attribute, so the
+# historical ``from Registry import RegistryLog; RegistryLog.RegistryLog``
+# usage keeps resolving to the module and its classic class.
+from Registry.RegistryLog import (  # noqa: E402
+    CancellationToken,
+    RecoveryCancelled,
+    RegistryLogCancelled,
+    RegistryLogStream,
+    StreamingRecoveryResult,
+    StreamingRegistryLog,
+    stream_recover_hive,
+    streaming_recover_hive,
+)
+

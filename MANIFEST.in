@@ -1,2 +1,2 @@
 include CHANGELOG.TXT CONTRIBUTORS.TXT LICENSE.TXT README.MD
-
+include Registry/_marvin32.c

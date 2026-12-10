@@ -1,3 +1,15 @@
+1.3.2 (development)
+  - add memory-bounded streaming recovery for new-format transaction logs:
+    `RegistryLog.StreamingRegistryLog` and `RegistryLog.stream_recover_hive`
+    validate the 0x200-byte log REGF header first and then walk HvLE entries
+    with fixed-size buffers and incremental Marvin32 hashing, instead of the
+    unbounded whole-log read performed by the `RegistryLog` constructor.
+    Final hive bytes, sequence, flags, hbins size and checksum are identical
+    to the buffered recovery for single and dual-log chains; the streaming
+    entry supports cooperative cancellation and reports per-entry progress.
+  - add an optional `Registry._marvin32` C accelerator for the log-entry
+    hashes, with a pure-Python incremental fallback.
+
 1.2.0
   - [DEPRECATED] records() in HBINBlock, use the more correct cells() instead, by @NiKiZe
   - fix bug in parsing of resident values with length zero, reported and patched by @BridgeyTheGeek
